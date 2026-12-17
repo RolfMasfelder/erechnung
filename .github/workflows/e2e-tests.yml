@@ -66,8 +66,11 @@ jobs:
 
           # Frontend .env.test
           cat > frontend/.env.test << EOF
-          # Chrome >=160 upgraded http://<single-label-host> auf HTTPS intern; IP-Form umgehen das.
-          VITE_API_BASE_URL=http://127.0.0.1:8000/api
+          # Chrome >=160 upgraded http://<single-label-host> auf HTTPS intern.
+          # 'localhost' ist explizit exempt (HSTS-Bypass-Liste) -> funktioniert in CI (Browser im
+          # Container -> Host-Pub via localhost:8000) UND lokal (Browser auf Host). IP-Form bricht
+          # in CI: 127.0.0.1 zeigt dort auf den frontend-e2e-Container selbst, nicht auf web.
+          VITE_API_BASE_URL=http://localhost:8000/api
           PLAYWRIGHT_BASE_URL=http://localhost:5173
           NODE_TLS_REJECT_UNAUTHORIZED=0
           EOF
