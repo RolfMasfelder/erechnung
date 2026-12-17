@@ -51,7 +51,7 @@ jobs:
           cat > .env << EOF
           DJANGO_SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY || 'django-insecure-ci-dummy-key-for-e2e-testing-only' }}
           DJANGO_DEBUG=True
-          DJANGO_ALLOWED_HOSTS=localhost,api-gateway,web
+          DJANGO_ALLOWED_HOSTS=localhost,api-gateway,web,host.docker.internal
           BEHIND_GATEWAY=false
           DATABASE_URL=postgresql://erechnung:erechnung@db:5432/erechnung_db
           REDIS_URL=redis://redis:6379/0
@@ -66,7 +66,12 @@ jobs:
 
           # Frontend .env.test
           cat > frontend/.env.test << EOF
-          VITE_API_BASE_URL=http://web:8000/api
+          # Chrome >=160 upgraded http://<single-label-host> (z.B. 'web') auf HTTPS intern.
+          # Browser laeuft in CI IM frontend-e2e-Container -> 127.0.0.1/localhost showen dort auf
+          # den Container selbst (ERR_CONNECTION_REFUSED). host.docker.internal (a) ist dotted
+          # -> wird NICHT upgraded, (b) loest via extra_hosts:host-gateway auf den Host auf,
+          # wo web:8000 veroeffentlicht ist. host.docker.internal steht in DJANGO_ALLOWED_HOSTS.
+          VITE_API_BASE_URL=http://host.docker.internal:8000/api
           PLAYWRIGHT_BASE_URL=http://localhost:5173
           NODE_TLS_REJECT_UNAUTHORIZED=0
           EOF
