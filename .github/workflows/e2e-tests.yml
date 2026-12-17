@@ -51,7 +51,7 @@ jobs:
           cat > .env << EOF
           DJANGO_SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY || 'django-insecure-ci-dummy-key-for-e2e-testing-only' }}
           DJANGO_DEBUG=True
-          DJANGO_ALLOWED_HOSTS=localhost,api-gateway,web
+          DJANGO_ALLOWED_HOSTS=localhost,api-gateway,web,host.docker.internal
           BEHIND_GATEWAY=false
           DATABASE_URL=postgresql://erechnung:erechnung@db:5432/erechnung_db
           REDIS_URL=redis://redis:6379/0
