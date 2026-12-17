@@ -22,7 +22,9 @@ services:
       - /app/node_modules  # Verhindert dass Host node_modules das Container-Verzeichnis überschreiben
     environment:
       - NODE_ENV=development
-      - VITE_API_BASE_URL=http://web:8000/api
+      # Chrome >=160 (Playwright 1.66) upgraded http://<single-label-host> intern auf HTTPS.
+      # IP-Form wird NICHT upgraded -> stabil fuer alle Chromium-Versionen.
+      - VITE_API_BASE_URL=http://127.0.0.1:8000/api
     command: npm run dev
     networks:
       - erechnung-network
