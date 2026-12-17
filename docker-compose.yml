@@ -105,7 +105,9 @@ services:
         BUILD_DATE: ${BUILD_DATE:-unknown}
         GIT_SHA: ${GIT_SHA:-unknown}
     image: erechnung-celery:${APP_VERSION:-1.0.0}
-    command: celery -A project_root.invoice_project worker -l info
+    command: celery -A invoice_project worker -l info
+    environment:
+      - PYTHONPATH=/app/project_root
     env_file:
       - .env
     depends_on:
@@ -119,7 +121,7 @@ services:
       - erechnung-network
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "celery", "-A", "project_root.invoice_project", "inspect", "ping"]
+      test: ["CMD", "celery", "-A", "invoice_project", "inspect", "ping"]
       interval: 30s
       timeout: 10s
       retries: 3
