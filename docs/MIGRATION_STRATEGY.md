@@ -74,7 +74,7 @@ docker compose exec web python project_root/manage.py migrate invoice_app <ZIEL>
 docker compose exec web python project_root/manage.py showmigrations invoice_app
 
 # 5. Application Health Check
-curl -s http://localhost:8000/api/health/ | python -m json.tool
+curl -s http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/health/ | python -m json.tool
 ```
 
 ### 2.4 Regeln für reversible Data-Migrations

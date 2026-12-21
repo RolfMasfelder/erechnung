@@ -28,7 +28,7 @@ docker compose ps web
 docker compose logs web --tail=50
 
 # Check health endpoint directly
-curl -v http://localhost:8000/api/health/
+curl -v http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/health/
 ```
 
 ## Resolution

@@ -31,7 +31,7 @@ services:
       target: development
     container_name: erechnung_dev_web
     ports:
-      - "8000:8000"  # Direct access for development
+      - "${ERECHNUNG_WEB_PORT:-8000}:8000"  # Direct access for development
     depends_on:
       init:
         condition: service_completed_successfully

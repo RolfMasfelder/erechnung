@@ -119,7 +119,7 @@ npm run dev
 → Zugriff: http://localhost:5173
 
 **Hinweis:** Das Frontend muss auf die richtige API-URL zeigen:
-- Für lokales Backend: `VITE_API_BASE_URL=http://localhost:8000/api`
+- Für lokales Backend: `VITE_API_BASE_URL=http://localhost:${WEB_PORT:-8000}/api`
 - Für K8s Backend: `VITE_API_BASE_URL=http://192.168.178.80/api`
 
 ### Betroffene Dateien

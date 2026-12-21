@@ -228,7 +228,7 @@ Das System verwendet rollenbasierte Zugangskontrolle (RBAC).
 
 ### Benutzer anlegen (Admin)
 
-1. Öffnen Sie das **Django-Admin-Interface:** <http://localhost:8000/admin/>
+1. Öffnen Sie das **Django-Admin-Interface:** <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/admin/>
 2. Navigieren Sie zu **Users → Hinzufügen**
 3. Erstellen Sie den Benutzer mit Benutzername und Passwort
 4. Navigieren Sie zu **User Roles → Hinzufügen**
@@ -259,7 +259,7 @@ Für jede Rolle kann ein **maximaler Rechnungsbetrag** (`max_invoice_amount`) fe
 
 ## 9. Django-Admin-Interface
 
-Das Django-Admin-Interface unter <http://localhost:8000/admin/> bietet erweiterte Verwaltungsfunktionen, die im Frontend nicht verfügbar sind.
+Das Django-Admin-Interface unter <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/admin/> bietet erweiterte Verwaltungsfunktionen, die im Frontend nicht verfügbar sind.
 
 **Zugang:** Nur für Benutzer mit `is_staff = True` oder `is_superuser = True`.
 
@@ -276,7 +276,7 @@ Das Django-Admin-Interface unter <http://localhost:8000/admin/> bietet erweitert
 
 ### Passwort zurücksetzen
 
-1. **Django Admin:** <http://localhost:8000/admin/auth/user/>
+1. **Django Admin:** <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/admin/auth/user/>
 2. Benutzer auswählen → **Passwort ändern**
 
 Oder per Kommandozeile (Adminzugriff erforderlich):
@@ -318,8 +318,8 @@ Jeder Log-Eintrag enthält:
 Bei technischen Problemen:
 
 - **Logs prüfen:** `docker compose logs -f web` (nur Admins mit Serverzegang)
-- **Health-Check:** <http://localhost:8000/health/detailed/> (erfordert Login)
-- **Swagger UI:** <http://localhost:8000/api/docs/> (API direkt testen)
+- **Health-Check:** <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/health/detailed/> (erfordert Login)
+- **Swagger UI:** <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/docs/> (API direkt testen)
 
 ---
 
@@ -330,7 +330,7 @@ Bei technischen Problemen:
 Vor jedem Update:
 
 1. **Backup erstellen:** `./scripts/backup.sh` (sichert Datenbank + Mediadateien)
-2. **aktuelle Version notieren:** `docker compose exec web python project_root/manage.py version` oder <http://localhost:8000/api/version/>
+2. **aktuelle Version notieren:** `docker compose exec web python project_root/manage.py version` oder <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/version/>
 3. **Changelog lesen:** Prüfen Sie die Datei `CHANGELOG.md` auf Breaking Changes
 
 ### 11.2 Docker-Update (KMU-Installation)
@@ -374,7 +374,7 @@ docker compose exec web python project_root/manage.py migrate
 docker compose exec web python project_root/manage.py collectstatic --noinput
 
 # 7. Prüfen ob alles läuft
-curl http://localhost:8000/health/readiness/
+curl http://localhost:${ERECHNUNG_WEB_PORT:-8000}/health/readiness/
 ```
 
 ### 11.3 Kubernetes-Update (Enterprise-Installation)

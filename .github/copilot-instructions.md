@@ -18,7 +18,7 @@
 Two separate installations that must look and function identically.
 **Details**: see `skills/deployment_environments/SKILL.md` (load only when working on deployment).
 
-- **Development**: `docker compose up -d` → http://localhost:5173 (frontend), http://localhost:8000 (backend)
+- **Development**: `docker compose up -d` → http://localhost:5173 (frontend), http://localhost:${ERECHNUNG_WEB_PORT:-8000} (backend)
 - **Kubernetes**: `kubectl apply -k infra/k8s/k3s/` → http://192.168.178.80
 - **No cross-dependencies** — each environment has its own DB, Redis, backend
 

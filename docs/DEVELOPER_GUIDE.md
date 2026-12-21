@@ -49,9 +49,9 @@ docker compose exec web python project_root/manage.py loaddata invoice_app/fixtu
 Nach dem Start:
 
 - **Frontend:** <http://localhost:5173>
-- **Backend API:** <http://localhost:8000/api/>
-- **Swagger UI:** <http://localhost:8000/api/docs/>
-- **Django Admin:** <http://localhost:8000/admin/>
+- **Backend API:** <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/>
+- **Swagger UI:** <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/docs/>
+- **Django Admin:** <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/admin/>
 
 ### Umgebungsvariablen
 
@@ -63,7 +63,7 @@ SECRET_KEY=...
 DATABASE_URL=postgres://erechnung:erechnung@db:5432/erechnung
 REDIS_URL=redis://redis:6379/0
 ALLOWED_HOSTS=localhost,127.0.0.1
-VITE_API_BASE_URL=http://localhost:8000/api
+VITE_API_BASE_URL=http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api
 ```
 
 ---
@@ -296,7 +296,7 @@ Pinia Stores unter `frontend/src/stores/`. Jede Ressource hat einen eigenen Stor
 
 ```bash
 # .env.development (Vite)
-VITE_API_BASE_URL=http://localhost:8000/api
+VITE_API_BASE_URL=http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api
 
 # .env.production (Kubernetes)
 VITE_API_BASE_URL=/api

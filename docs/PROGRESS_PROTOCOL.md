@@ -985,7 +985,7 @@ Vollständiges Monitoring-Stack mit Prometheus, Grafana, custom Business-KPIs un
 |---------|---------------|------------|
 | Prometheus | <http://localhost:9090> | <http://prometheus.erechnung:9090> |
 | Grafana | <http://localhost:3000> (admin/erechnung) | <http://grafana.erechnung:3000> |
-| Django Metrics | <http://localhost:8000/metrics> | internal |
+| Django Metrics | <http://localhost:${ERECHNUNG_WEB_PORT:-8000}/metrics> | internal |
 
 ### Files Created / Modified
 
@@ -2217,8 +2217,8 @@ docker compose exec web python project_root/manage.py test invoice_app.tests.tes
 # Result: 8/8 tests passing (100%)
 
 # Manueller Test (Development)
-curl -H "Authorization: Bearer <token>" http://localhost:8000/api/invoices/1/download_pdf/ -o invoice.pdf
-curl -H "Authorization: Bearer <token>" http://localhost:8000/api/invoices/1/download_xml/ -o invoice.xml
+curl -H "Authorization: Bearer <token>" http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/1/download_pdf/ -o invoice.pdf
+curl -H "Authorization: Bearer <token>" http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/1/download_xml/ -o invoice.xml
 
 # Frontend bereits funktionsfähig
 http://localhost:5173/invoices/41
@@ -4978,9 +4978,9 @@ Implemented comprehensive health monitoring system and enhanced CI/CD pipeline r
 
 ```bash
 # Local Health Endpoint Testing
-curl http://localhost:8000/health/ ✅
-curl http://localhost:8000/health/detailed/ ✅
-curl http://localhost:8000/health/readiness/ ✅
+curl http://localhost:${ERECHNUNG_WEB_PORT:-8000}/health/ ✅
+curl http://localhost:${ERECHNUNG_WEB_PORT:-8000}/health/detailed/ ✅
+curl http://localhost:${ERECHNUNG_WEB_PORT:-8000}/health/readiness/ ✅
 
 # API Gateway Health Testing
 curl http://localhost:8080/health ✅

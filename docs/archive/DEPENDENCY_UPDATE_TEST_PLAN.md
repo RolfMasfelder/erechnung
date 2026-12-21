@@ -70,7 +70,7 @@ docker compose exec web python project_root/manage.py shell
 docker compose exec web python project_root/manage.py showmigrations
 
 # Swagger UI funktioniert
-# Öffne: http://localhost:8000/api/docs/
+# Öffne: http://localhost:${WEB_PORT:-8000}/api/docs/
 ```
 
 ### 6. Kritische Features

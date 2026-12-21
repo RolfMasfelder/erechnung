@@ -86,7 +86,7 @@ wait_for_api() {
     local elapsed=0
 
     while (( elapsed < timeout )); do
-        if curl -sf http://localhost:8000/api/version/ &>/dev/null; then
+        if curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ &>/dev/null; then
             return 0
         fi
         sleep 2
@@ -179,7 +179,7 @@ test_d04_health_check_after_restart() {
 
     # Check version endpoint
     local version
-    version=$(curl -sf http://localhost:8000/api/version/ | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])" 2>/dev/null) || true
+    version=$(curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])" 2>/dev/null) || true
 
     if [[ -z "$version" || "$version" == "unknown" ]]; then
         echo "  Version nach Restart: '$version'" >&2
@@ -324,8 +324,8 @@ main() {
     echo -e "\n${BLUE}=== Ebene 3: Docker-Komponententests ===${NC}\n"
 
     # Verify dev environment is running
-    if ! curl -sf http://localhost:8000/api/version/ &>/dev/null; then
-        echo -e "${RED}  Entwicklungsumgebung nicht erreichbar (http://localhost:8000).${NC}"
+    if ! curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ &>/dev/null; then
+        echo -e "${RED}  Entwicklungsumgebung nicht erreichbar (http://localhost:${WEB_PORT:-8000}).${NC}"
         echo -e "${RED}  Bitte 'docker compose up -d' ausführen.${NC}"
         exit 2
     fi

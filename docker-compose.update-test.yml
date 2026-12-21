@@ -64,7 +64,7 @@ services:
       - ./project_root:/app/project_root:z
       - ./test-artifacts:/app/test-artifacts:z
     ports:
-      - "18000:8000"
+      - "${UPDATE_TEST_WEB_PORT:-18000}:8000"
     networks:
       - update-test
     profiles:
@@ -95,7 +95,7 @@ services:
       - ./project_root:/app/project_root:z
       - ./test-artifacts:/app/test-artifacts:z
     ports:
-      - "18001:8000"
+      - "${UPDATE_TEST_WORKER_PORT:-18001}:8000"
     networks:
       - update-test
     profiles:

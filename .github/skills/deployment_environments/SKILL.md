@@ -31,7 +31,7 @@ There are **two independent deployments** that must look and function identicall
    - Kubernetes: `infra/k8s/k3s/kustomization.yaml`
 
 4. **API URLs:**
-   - Development: `VITE_API_BASE_URL=http://localhost:8000/api`
+   - Development: `VITE_API_BASE_URL=http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api`
    - Kubernetes: `VITE_API_BASE_URL=/api` (relative URL via api-gateway)
 
 ## Starting Environments
@@ -40,7 +40,7 @@ There are **two independent deployments** that must look and function identicall
 
 ```bash
 docker compose up -d
-# Backend: http://localhost:8000
+# Backend: http://localhost:${ERECHNUNG_WEB_PORT:-8000}
 # Frontend: http://localhost:5173
 ```
 

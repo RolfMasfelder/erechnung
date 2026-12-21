@@ -36,7 +36,7 @@ export const options = {
   },
 }
 
-const BASE_URL = __ENV.BASE_URL || 'http://localhost:8000'
+const BASE_URL = __ENV.BASE_URL || `http://localhost:${__ENV.WEB_PORT || '8000'}`
 const API_TOKEN = __ENV.API_TOKEN || ''
 
 const params = {

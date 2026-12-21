@@ -16,7 +16,7 @@ cd scripts && ./generate-secrets.sh && cd ..
 cd scripts && ./start_app.sh
 ```
 
-Open http://localhost:5173 (frontend) or http://localhost:8000/admin/ (Django admin).
+Open http://localhost:5173 (frontend) or http://localhost:${ERECHNUNG_WEB_PORT:-8000}/admin/ (Django admin).
 
 See [Installation Guide](docs/INSTALLATION.md) for full setup instructions.
 

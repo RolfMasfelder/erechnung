@@ -41,7 +41,7 @@ services:
     environment:
       - NODE_ENV=development
       # Browser makes API calls from host, not from container
-      - VITE_API_BASE_URL=http://localhost:8000/api
+      - VITE_API_BASE_URL=http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api
     networks:
       - erechnung-network
 

@@ -171,14 +171,14 @@ test_s03_compose_file_missing() {
 test_s04_same_version() {
     local output
     output=$("$PROJECT_ROOT/scripts/update-docker.sh" --version "$(
-        curl -sf http://localhost:8000/api/version/ 2>/dev/null \
+        curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ 2>/dev/null \
         | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])" 2>/dev/null || echo "1.0.0"
     )" --yes 2>&1) || true
     if echo "$output" | grep -qi "bereits auf version\|kein update nötig\|already"; then
         return 0
     fi
     # If we can't reach the API, skip
-    if ! curl -sf http://localhost:8000/api/version/ &>/dev/null; then
+    if ! curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ &>/dev/null; then
         echo "  (API nicht erreichbar — Test übersprungen)" >&2
         return 0
     fi
@@ -190,7 +190,7 @@ test_s04_same_version() {
 # =============================================================================
 test_s07_version_from_container() {
     local version
-    version=$(curl -sf http://localhost:8000/api/version/ 2>/dev/null \
+    version=$(curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ 2>/dev/null \
         | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])" 2>/dev/null) || true
 
     if [[ -z "$version" ]]; then
@@ -312,7 +312,7 @@ test_s11_backup_failure_aborts() {
 test_s12_version_consistency() {
     # API-Version auslesen
     local api_version
-    api_version=$(curl -sf http://localhost:8000/api/version/ 2>/dev/null \
+    api_version=$(curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ 2>/dev/null \
         | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])" 2>/dev/null) || true
 
     if [[ -z "$api_version" ]]; then

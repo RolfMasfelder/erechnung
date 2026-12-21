@@ -120,9 +120,9 @@ jobs:
         docker compose ps
         echo ""
         echo "🏥 Health endpoint verification:"
-        curl -s http://localhost:8000/health/ | jq . || echo "❌ Basic health check failed"
-        curl -s http://localhost:8000/health/detailed/ | jq .status || echo "❌ Detailed health check failed"
-        curl -s http://localhost:8000/health/readiness/ | jq .status || echo "❌ Readiness check failed"
+        curl -s http://localhost:${WEB_PORT:-8000}/health/ | jq . || echo "❌ Basic health check failed"
+        curl -s http://localhost:${WEB_PORT:-8000}/health/detailed/ | jq .status || echo "❌ Detailed health check failed"
+        curl -s http://localhost:${WEB_PORT:-8000}/health/readiness/ | jq .status || echo "❌ Readiness check failed"
 
     - name: Check for missing migrations
       run: |
@@ -168,12 +168,12 @@ jobs:
         echo "🧪 Testing Django health endpoints on running services..."
 
         # Test Django health endpoint directly (already running on port 8000)
-        curl -fsS --retry 10 --retry-delay 2 --retry-connrefused -o /dev/null http://localhost:8000/health/ || exit 1
+        curl -fsS --retry 10 --retry-delay 2 --retry-connrefused -o /dev/null http://localhost:${WEB_PORT:-8000}/health/ || exit 1
         echo "✅ Django basic health endpoint working"
 
         # Generate JWT token for protected endpoints
         echo "🔑 Generating JWT token for authenticated endpoints..."
-        TOKEN=$(curl -fsS -X POST http://localhost:8000/api/auth/token/ \
+        TOKEN=$(curl -fsS -X POST http://localhost:${WEB_PORT:-8000}/api/auth/token/ \
           -H "Content-Type: application/json" \
           -d '{"username":"testuser","password":"testpass123"}' | jq -r '.access')
 
@@ -187,7 +187,7 @@ jobs:
         echo "🔍 Testing detailed health endpoint (with JWT)..."
         detailed_status=$(curl -fsS --retry 5 --retry-delay 2 --retry-connrefused \
           -H "Authorization: Bearer $TOKEN" \
-          http://localhost:8000/health/detailed/ 2>/dev/null | jq -r '.status // "error"')
+          http://localhost:${WEB_PORT:-8000}/health/detailed/ 2>/dev/null | jq -r '.status // "error"')
         case "$detailed_status" in
             "healthy")
                 echo "✅ Django detailed health endpoint: HEALTHY"
@@ -207,7 +207,7 @@ jobs:
 
         # Test readiness endpoint using jq for robust JSON parsing
         echo "🔍 Testing readiness endpoint..."
-        readiness_status=$(curl -fsS --retry 5 --retry-delay 2 --retry-connrefused http://localhost:8000/health/readiness/ 2>/dev/null | jq -r '.status // "error"')
+        readiness_status=$(curl -fsS --retry 5 --retry-delay 2 --retry-connrefused http://localhost:${WEB_PORT:-8000}/health/readiness/ 2>/dev/null | jq -r '.status // "error"')
         case "$readiness_status" in
             "ready")
                 echo "✅ Django readiness endpoint: READY"
