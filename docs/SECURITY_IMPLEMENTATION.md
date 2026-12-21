@@ -106,7 +106,7 @@ db:
 
 web:
   # ports: []  # ENTFERNEN - nur via api-gateway
-  # AKTUELL: - "8000:8000"  # ⚠️ SICHERHEITSRISIKO
+  # AKTUELL: - "${ERECHNUNG_WEB_PORT:-8000}:8000"  # ⚠️ SICHERHEITSRISIKO
 ```
 
 **Dateien:**

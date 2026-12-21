@@ -90,14 +90,14 @@ log "Phase 3: Checking Django application..."
 wait_with_backoff "Django web container" "docker compose -f '$PROJECT_ROOT/docker-compose.yml' --env-file '$PROJECT_ROOT/.env' ps web | grep -q 'Up'"
 
 # Wait for Django to be ready to serve requests
-wait_with_backoff "Django health endpoint" "timeout $HEALTH_TIMEOUT curl -sf http://localhost:8000/health/ > /dev/null 2>&1"
+wait_with_backoff "Django health endpoint" "timeout $HEALTH_TIMEOUT curl -sf http://localhost:${WEB_PORT:-8000}/health/ > /dev/null 2>&1"
 
 # Check readiness (should work now since init container ran migrations)
-wait_with_backoff "Django readiness endpoint" "timeout $HEALTH_TIMEOUT curl -sf http://localhost:8000/health/readiness/ > /dev/null 2>&1"
+wait_with_backoff "Django readiness endpoint" "timeout $HEALTH_TIMEOUT curl -sf http://localhost:${WEB_PORT:-8000}/health/readiness/ > /dev/null 2>&1"
 
 log "All services are ready!"
 log "Health check summary:"
-log "  - Database: $(timeout $HEALTH_TIMEOUT curl -sf http://localhost:8000/health/detailed/ 2>/dev/null | grep -o '\"database\":[^,]*' || echo 'N/A')"
-log "  - Cache: $(timeout $HEALTH_TIMEOUT curl -sf http://localhost:8000/health/detailed/ 2>/dev/null | grep -o '\"cache\":[^,]*' || echo 'N/A')"
+log "  - Database: $(timeout $HEALTH_TIMEOUT curl -sf http://localhost:${WEB_PORT:-8000}/health/detailed/ 2>/dev/null | grep -o '\"database\":[^,]*' || echo 'N/A')"
+log "  - Cache: $(timeout $HEALTH_TIMEOUT curl -sf http://localhost:${WEB_PORT:-8000}/health/detailed/ 2>/dev/null | grep -o '\"cache\":[^,]*' || echo 'N/A')"
 
 exit 0

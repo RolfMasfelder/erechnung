@@ -425,7 +425,7 @@ sort_order:          integer (default: 0)
 
 ## Nutzungsbeispiele (curl)
 
-Alle Beispiele gegen `http://localhost:8000`. Token-Variable einmalig setzen:
+Alle Beispiele gegen `http://localhost:${ERECHNUNG_WEB_PORT:-8000}`. Token-Variable einmalig setzen:
 
 ```bash
 export TOKEN="<access_token>"
@@ -436,7 +436,7 @@ export TOKEN="<access_token>"
 ### 1. Authentifizierung — Token beziehen
 
 ```bash
-curl -s -X POST http://localhost:8000/api/auth/token/ \
+curl -s -X POST http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/auth/token/ \
   -H "Content-Type: application/json" \
   -d '{"username": "admin", "password": "geheim"}' | python3 -m json.tool
 ```
@@ -457,7 +457,7 @@ curl -s -X POST http://localhost:8000/api/auth/token/ \
 
 Token speichern:
 ```bash
-TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/token/ \
+TOKEN=$(curl -s -X POST http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/auth/token/ \
   -H "Content-Type: application/json" \
   -d '{"username": "admin", "password": "geheim"}' | python3 -c "import sys,json; print(json.load(sys.stdin)['access'])")
 ```
@@ -467,7 +467,7 @@ TOKEN=$(curl -s -X POST http://localhost:8000/api/auth/token/ \
 ### 2. Token erneuern
 
 ```bash
-curl -s -X POST http://localhost:8000/api/auth/token/refresh/ \
+curl -s -X POST http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/auth/token/refresh/ \
   -H "Content-Type: application/json" \
   -d '{"refresh": "<refresh_token>"}'
 ```
@@ -478,15 +478,15 @@ curl -s -X POST http://localhost:8000/api/auth/token/refresh/ \
 
 ```bash
 # Alle Rechnungen (paginiert)
-curl -s http://localhost:8000/api/invoices/ \
+curl -s http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/ \
   -H "Authorization: Bearer $TOKEN"
 
 # Gefiltert: nur bezahlte Rechnungen, neueste zuerst
-curl -s "http://localhost:8000/api/invoices/?status=PAID&ordering=-issue_date&page_size=20" \
+curl -s "http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/?status=PAID&ordering=-issue_date&page_size=20" \
   -H "Authorization: Bearer $TOKEN"
 
 # Volltextsuche
-curl -s "http://localhost:8000/api/invoices/?search=Mustermann" \
+curl -s "http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/?search=Mustermann" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
@@ -494,7 +494,7 @@ curl -s "http://localhost:8000/api/invoices/?search=Mustermann" \
 ```json
 {
   "count": 42,
-  "next": "http://localhost:8000/api/invoices/?page=2",
+  "next": "http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/?page=2",
   "previous": null,
   "results": [
     {
@@ -520,7 +520,7 @@ curl -s "http://localhost:8000/api/invoices/?search=Mustermann" \
 ### 4. Rechnung erstellen
 
 ```bash
-curl -s -X POST http://localhost:8000/api/invoices/ \
+curl -s -X POST http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/ \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -555,7 +555,7 @@ curl -s -X POST http://localhost:8000/api/invoices/ \
 ### 5. PDF generieren (ZUGFeRD/Factur-X)
 
 ```bash
-curl -s -X POST http://localhost:8000/api/invoices/5/generate_pdf/ \
+curl -s -X POST http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/5/generate_pdf/ \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json"
 ```
@@ -574,7 +574,7 @@ curl -s -X POST http://localhost:8000/api/invoices/5/generate_pdf/ \
 ### 6. PDF herunterladen
 
 ```bash
-curl -s http://localhost:8000/api/invoices/5/download_pdf/ \
+curl -s http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/5/download_pdf/ \
   -H "Authorization: Bearer $TOKEN" \
   --output INV-2026-0005.pdf
 ```
@@ -586,7 +586,7 @@ Die Antwort ist eine Binary-Datei (`application/pdf`). Der generierte PDF enthä
 ### 7. XML herunterladen
 
 ```bash
-curl -s http://localhost:8000/api/invoices/5/download_xml/ \
+curl -s http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/5/download_xml/ \
   -H "Authorization: Bearer $TOKEN" \
   --output INV-2026-0005.xml
 ```
@@ -596,7 +596,7 @@ curl -s http://localhost:8000/api/invoices/5/download_xml/ \
 ### 8. Rechnung als bezahlt markieren
 
 ```bash
-curl -s -X POST http://localhost:8000/api/invoices/5/mark_as_paid/ \
+curl -s -X POST http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/invoices/5/mark_as_paid/ \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json"
 ```
@@ -606,7 +606,7 @@ curl -s -X POST http://localhost:8000/api/invoices/5/mark_as_paid/ \
 ### 9. Geschäftspartner anlegen
 
 ```bash
-curl -s -X POST http://localhost:8000/api/business-partners/ \
+curl -s -X POST http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/business-partners/ \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{

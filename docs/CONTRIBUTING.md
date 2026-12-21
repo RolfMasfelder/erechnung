@@ -22,7 +22,7 @@ Thank you for your interest in contributing to the eRechnung Django App! This do
 2. **Start Development Environment**
    ```bash
    docker compose up -d
-   # Backend: http://localhost:8000
+   # Backend: http://localhost:${ERECHNUNG_WEB_PORT:-8000}
    # Frontend: http://localhost:5173
    ```
 

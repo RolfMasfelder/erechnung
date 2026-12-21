@@ -110,11 +110,11 @@ start_app() {
         echo "🚀 Running in PRODUCTION mode"
     fi
     echo "==================================================================="
-    echo "Admin interface: http://localhost:8000/admin/"
+    echo "Admin interface: http://localhost:${WEB_PORT:-8000}/admin/"
     echo "Username: admin"
     echo "Password: adminpassword"
     echo ""
-    echo "API documentation: http://localhost:8000/api/swagger/"
+    echo "API documentation: http://localhost:${WEB_PORT:-8000}/api/swagger/"
     echo ""
     if [ "$DEV_MODE" = true ]; then
         echo "To stop the application, run: docker compose -f docker-compose.yml -f docker-compose.dev-volumes.yml down"

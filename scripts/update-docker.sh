@@ -132,7 +132,7 @@ trap cleanup EXIT
 
 get_current_version() {
     local version
-    version=$(curl -sf http://localhost:8000/api/version/ 2>/dev/null \
+    version=$(curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ 2>/dev/null \
         | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])" 2>/dev/null) || true
     if [[ -z "$version" ]]; then
         version="unknown"
@@ -419,12 +419,12 @@ main() {
     step "7/8 Health Checks..."
 
     info "Warte auf Backend..."
-    if ! wait_for_health "http://localhost:8000/health/" "Backend Health" "$HEALTH_CHECK_TIMEOUT"; then
+    if ! wait_for_health "http://localhost:${WEB_PORT:-8000}/health/" "Backend Health" "$HEALTH_CHECK_TIMEOUT"; then
         error "Backend-Health-Check fehlgeschlagen."
         exit 5
     fi
 
-    if ! wait_for_health "http://localhost:8000/api/version/" "Version API" 30; then
+    if ! wait_for_health "http://localhost:${WEB_PORT:-8000}/api/version/" "Version API" 30; then
         error "Version-API nicht erreichbar."
         exit 5
     fi

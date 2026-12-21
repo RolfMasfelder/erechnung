@@ -82,8 +82,8 @@ docker compose -f docker-compose.frontend.yml up -d
 | URL | Service | Notes |
 |-----|---------|-------|
 | http://localhost:5173 | Frontend (Vue.js) | Development server with HMR |
-| http://localhost:8000/admin/ | Django Admin | Direct backend access |
-| http://localhost:8000/api/docs/ | Swagger UI | Interactive API documentation |
+| http://localhost:${ERECHNUNG_WEB_PORT:-8000}/admin/ | Django Admin | Direct backend access |
+| http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api/docs/ | Swagger UI | Interactive API documentation |
 | https://localhost | API Gateway | HTTPS reverse proxy (when gateway is running) |
 
 Default credentials after first run: `admin` / `adminpassword` (change immediately in production).

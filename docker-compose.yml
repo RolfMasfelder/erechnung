@@ -31,7 +31,7 @@ services:
         GIT_SHA: ${GIT_SHA:-unknown}
     image: erechnung-web:${APP_VERSION:-1.0.0}
     ports:
-      - "8000:8000"
+      - "${ERECHNUNG_WEB_PORT:-8000}:8000"
     depends_on:
       init:
         condition: service_completed_successfully
@@ -143,7 +143,7 @@ services:
       - ./frontend/.env.development:/app/.env.development:z
     environment:
       - NODE_ENV=development
-      - VITE_API_BASE_URL=http://localhost:8000/api
+      - VITE_API_BASE_URL=http://localhost:${ERECHNUNG_WEB_PORT:-8000}/api
     networks:
       - erechnung-network
     restart: unless-stopped

@@ -57,15 +57,15 @@ check_dependencies() {
 
 start_development() {
     echo -e "${GREEN}🚀 Starting eRechnung in DEVELOPMENT mode${NC}"
-    echo -e "${YELLOW}   Direct Django access on http://localhost:8000${NC}"
+    echo -e "${YELLOW}   Direct Django access on http://localhost:${WEB_PORT:-8000}${NC}"
     echo ""
 
     dc -f docker-compose.dev.yml up -d
 
     echo ""
     echo -e "${GREEN}✅ Development environment started${NC}"
-    echo -e "${BLUE}📊 API Documentation: http://localhost:8000/api/swagger/${NC}"
-    echo -e "${BLUE}🔧 Admin Interface: http://localhost:8000/admin/${NC}"
+    echo -e "${BLUE}📊 API Documentation: http://localhost:${WEB_PORT:-8000}/api/swagger/${NC}"
+    echo -e "${BLUE}🔧 Admin Interface: http://localhost:${WEB_PORT:-8000}/admin/${NC}"
     echo -e "${BLUE}💾 Database: localhost:5432 (exposed for dev tools)${NC}"
 }
 

@@ -7,7 +7,7 @@
 #   Prometheus:  http://127.0.0.1:9090  (nur lokal erreichbar)
 #   Grafana:     http://127.0.0.1:3000  (admin / erechnung, nur lokal)
 #   Loki:        http://127.0.0.1:3100  (log aggregation, nur lokal)
-#   Django metrics: http://localhost:8000/metrics  (internal)
+#   Django metrics: http://localhost:${ERECHNUNG_WEB_PORT:-8000}/metrics  (internal)
 #
 # Sicherheitshinweis:
 #   Alle Monitoring-Ports sind an 127.0.0.1 gebunden und nur vom

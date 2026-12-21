@@ -71,7 +71,7 @@ check_current_version() {
     local version
 
     # Versuche Version über /api/version/ Endpoint
-    version=$(curl -sf http://localhost:8000/api/version/ 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])" 2>/dev/null) || true
+    version=$(curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])" 2>/dev/null) || true
 
     if [[ -z "$version" ]]; then
         # Fallback: Version aus laufendem Container lesen

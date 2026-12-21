@@ -30,7 +30,7 @@ Zwei unabhängige Installationen mit identischer Funktionalität:
 
 ```bash
 docker compose up -d
-# Backend:  http://localhost:8000
+# Backend:  http://localhost:${ERECHNUNG_WEB_PORT:-8000}
 # Frontend: http://localhost:5173
 ```
 

@@ -124,7 +124,7 @@ test_ec22_same_version_noop() {
 
     # Read the current version from the running API
     local current_version
-    current_version=$(curl -sf http://localhost:8000/api/version/ 2>/dev/null \
+    current_version=$(curl -sf http://localhost:${WEB_PORT:-8000}/api/version/ 2>/dev/null \
         | python3 -c "import sys,json; print(json.load(sys.stdin)['version'])" 2>/dev/null) || true
 
     if [[ -z "$current_version" || "$current_version" == "unknown" ]]; then

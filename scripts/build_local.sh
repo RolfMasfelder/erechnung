@@ -33,8 +33,8 @@ docker compose up -d
 echo ""
 echo "✅ Services gestartet!"
 echo "📍 Frontend: http://localhost:5173"
-echo "📍 Backend API: http://localhost:8000"
-echo "📍 Django Admin: http://localhost:8000/admin"
+echo "📍 Backend API: http://localhost:${WEB_PORT:-8000}"
+echo "📍 Django Admin: http://localhost:${WEB_PORT:-8000}/admin"
 echo ""
 echo "📊 Container Status:"
 docker compose ps
