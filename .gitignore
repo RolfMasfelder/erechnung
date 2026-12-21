@@ -128,3 +128,6 @@ certbot/
 secrets/*
 !secrets/.gitkeep
 infra/postgres/certs/
+
+# Lokale Entwicklungsumgebung (untracked Override, niemals committen)
+docker-compose.e2e-local.yml
