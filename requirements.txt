@@ -83,7 +83,7 @@ django==6.0.11
     #   drf-spectacular
 django-allauth==65.23.2
     # via -r requirements.in
-django-axes==9.1.0
+django-axes==9.1.1
     # via -r requirements.in
 django-cors-headers==4.9.0
     # via -r requirements.in
