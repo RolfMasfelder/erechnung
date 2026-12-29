@@ -230,7 +230,7 @@ pyjwt==2.15.1
     # via djangorestframework-simplejwt
 pyparsing==3.3.3
     # via pip-requirements-parser
-pypdf==7.0.0
+pypdf==7.2.0
     # via factur-x
 pyphen==0.18.1
     # via weasyprint
